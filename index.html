@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriMarket | Welcome</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle, #064b2b, #002c1b);
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-y: auto;
+}
+
+.intro {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 15px;
+  gap: 0;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  border-radius: 24px;
+  background: linear-gradient(135deg,#22c55e,#087b3c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 40px #0005;
+}
+
+.brand {
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.brand span {
+  color: #facc15;
+}
+
+.line {
+  width: 180px;
+  height: 2px;
+  background: #16834b;
+  margin: 28px 0;
+}
+
+.name {
+  font-size: clamp(26px, 8vw, 48px);
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.founder {
+  color: #7ce6a7;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.entering {
+  margin-top: 30px;
+  color: #43b879;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.timer {
+  width: 78px;
+  height: 78px;
+  border: 5px solid #29d27c;
+  border-left-color: transparent;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 18px;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SKIP BUTTON */
+
+.skip {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 30px;
+  background: #22c55e;
+  color: #00351c;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+  border-radius: 30px;
+  border: 2px solid #7ce6a7;
+  box-shadow: 0 5px 20px #0005;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+}
+
+.skip:hover {
+  background: #facc15;
+  color: #00351c;
+}
+
+.skip:active {
+  transform: scale(0.95);
+}
+
+@media(max-height: 650px) {
+  .intro {
+    padding: 12px;
+  }
+
+  .logo {
+    width: 65px;
+    height: 65px;
+    font-size: 42px;
+    margin-bottom: 10px;
+  }
+
+  .line {
+    margin: 15px 0;
+  }
+
+  .entering {
+    margin-top: 15px;
+  }
+
+  .timer {
+    width: 60px;
+    height: 60px;
+    font-size: 25px;
+    margin-top: 10px;
+  }
+
+  .skip {
+    margin-top: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+
+  <div class="logo">🌱</div>
+
+  <div class="brand">
+    Agri<span>Market</span>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="name">
+    NIKHIL MONDAL
+  </div>
+
+  <div class="founder">
+    Founder of AgriMarket
+  </div>
+
+  <div class="entering">
+    ENTERING MARKETPLACE IN
+  </div>
+
+  <div class="timer" id="timer">6</div>
+
+  <!-- VISIBLE SKIP BUTTON -->
+
+  <a href="homepage.html" class="skip" id="skipButton">
+    SKIP INTRO →
+  </a>
+
+</div>
+
+<script>
+let seconds = 6;
+
+const timer = document.getElementById("timer");
+const skipButton = document.getElementById("skipButton");
+
+const countdown = setInterval(() => {
+
+  seconds--;
+
+  timer.textContent = seconds;
+
+  if (seconds <= 0) {
+
+    clearInterval(countdown);
+
+    window.location.href = "homepage.html";
+
+  }
+
+}, 1000);
+
+// Stop countdown when Skip is clicked
+
+skipButton.addEventListener("click", function() {
+  clearInterval(countdown);
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriMarket | Government Admin Portal</title>
+
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --green: #087b3c;
+  --green-light: #e7f6e9;
+  --gold: #e8ae20;
+  --teal: #0d9488;
+  --bg: #f3f7f4;
+  --text: #183b29;
+  --muted: #64748b;
+  --border: #dce7df;
+  --red: #dc2626;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(135deg, var(--navy), #073b25);
+  color: var(--white);
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+header h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+header h2 span {
+  color: var(--gold);
+}
+
+header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.home-link {
+  color: var(--white);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.login-card {
+  max-width: 430px;
+  margin: 45px auto;
+}
+
+h2, h3 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--green);
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--green);
+  color: var(--white);
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button.full {
+  width: 100%;
+}
+
+button.secondary {
+  background: var(--navy-light);
+}
+
+button.danger {
+  background: var(--red);
+}
+
+button.teal {
+  background: var(--teal);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.stat-box span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+  color: var(--navy);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  background: var(--white);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.tabs button.active {
+  background: var(--green);
+  color: var(--white);
+  border-color: var(--green);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+th {
+  background: var(--green-light);
+  color: var(--text);
+}
+
+.score-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.score-high {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.score-mid {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.score-low {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.status-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.action-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.action-group button {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>🏛️ Agri<span>Market</span> — Government Portal</h2>
+    <p>Farmer Credit Scoring, Agricultural Loan Verification & Activity Monitoring</p>
+  </div>
+  <a href="homepage.html" class="home-link">← Home</a>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN SECTION -->
+  <section id="loginSection" class="card login-card">
+    <h2>Government Admin Login</h2>
+    <p class="small">Authorized Agricultural Officers & Credit Evaluators Only</p>
+
+    <label>Officer ID / Username</label>
+    <input type="text" id="govUser" placeholder="Enter Admin ID (govadmin)">
+
+    <label>Password</label>
+    <input type="password" id="govPass" placeholder="Enter Password (gov1234)">
+
+    <button type="button" class="full" onclick="govLogin()">LOGIN TO PORTAL</button>
+    <p id="loginMsg" style="color:var(--red); font-size:14px; margin-top:10px;"></p>
+    <p class="small">Login ID: <b>govadmin</b> | Password: <b>gov1234</b></p>
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <section id="govDashboard" class="hidden">
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2 style="margin-bottom:4px;">Welcome, Agricultural Officer</h2>
+        <p class="small" style="margin:0;">Live Sync with AgriMarket Firebase Database</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="teal" onclick="loadAllGovData()">🔄 Sync Live Data</button>
+        <button type="button" class="danger" onclick="govLogout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW STATS -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>Registered Farmers</span>
+        <strong id="statFarmers">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Avg. Farmer Credit Score</span>
+        <strong id="statAvgScore">--</strong>
+      </div>
+      <div class="stat-box">
+        <span>Eligible for KCC / Agri Loan</span>
+        <strong id="statEligible" style="color:var(--green);">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Total Marketplace Orders</span>
+        <strong id="statOrders">0</strong>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="tabs">
+      <button type="button" id="tabCredit" class="active" onclick="switchTab('credit')">💳 Farmer Credit Score & Loan Eligibility</button>
+      <button type="button" id="tabLoans" onclick="switchTab('loans')">🏦 Loan Applications & Approval</button>
+      <button type="button" id="tabSensors" onclick="switchTab('sensors')">📡 Regional Farm Sensor Telemetry</button>
+    </div>
+
+    <!-- TAB 1: FARMER CREDIT SCORE & RECORDS -->
+    <div id="panelCredit" class="card">
+      <h3>💳 Farmer Credit Score & Loan Eligibility</h3>
+      <p class="small">
+        Credit score (300–900) is calculated using completed marketplace orders, crop sales volume, and verification status.
+      </p>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <input type="text" id="searchFarmer" placeholder="Search farmer by name or ID..." oninput="renderFarmersTable()" style="max-width:340px; margin-bottom:0;">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Farmer ID</th>
+              <th>Name</th>
+              <th>Completed Orders</th>
+              <th>Sales Volume (₹)</th>
+              <th>Agri Credit Score</th>
+              <th>Loan Eligibility</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="farmersTableBody">
+            <tr><td colspan="7">Loading farmer records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: LOAN MANAGEMENT & SANCTION -->
+    <div id="panelLoans" class="card hidden">
+      <h3>🏦 Agricultural Loan Sanction & Verification</h3>
+      <p class="small">Issue or verify low-interest agricultural / KCC loans based on farmer credit scores.</p>
+
+      <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border); margin-bottom:20px;">
+        <h4 style="margin-top:0;">Sanction / Record New Farmer Loan</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+          <div>
+            <label>Select Farmer</label>
+            <select id="loanFarmerSelect"></select>
+          </div>
+          <div>
+            <label>Loan Scheme</label>
+            <select id="loanScheme">
+              <option value="Kisan Credit Card (KCC)">Kisan Credit Card (KCC) - 4%</option>
+              <option value="Crop & Seed Subsidy Loan">Crop & Seed Subsidy Loan - 5%</option>
+              <option value="Smart Irrigation Equipment Loan">Smart Irrigation Equipment Loan - 6%</option>
+            </select>
+          </div>
+          <div>
+            <label>Loan Amount (₹)</label>
+            <input type="number" id="loanAmount" placeholder="e.g. 50000" style="margin-bottom:0;">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="full" onclick="createLoanRecord()">Sanction Loan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Loan ID</th>
+              <th>Farmer</th>
+              <th>Scheme</th>
+              <th>Amount (₹)</th>
+              <th>Credit Score at Issue</th>
+              <th>Status</th>
+              <th>Officer Decision</th>
+            </tr>
+          </thead>
+          <tbody id="loansTableBody">
+            <tr><td colspan="7">No loan records found.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: LIVE SENSOR TELEMETRY -->
+    <div id="panelSensors" class="card hidden">
+      <h3>📡 Live Regional ESP32 Sensor Telemetry</h3>
+      <p class="small">Real-time environmental monitoring from connected farm IoT nodes.</p>
+      <div id="govSensorBox" style="background:#0f172a; color:white; padding:20px; border-radius:14px;">
+        Loading sensor data...
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<footer>
+  © 2026 AgriMarket | Government Agricultural Oversight Portal • Founded by NIKHIL MONDAL
+</footer>
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  databaseURL: "https://agrimarket-fe9e5-default-rtdb.firebaseio.com/"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.database();
+
+const defaultFarmers = {
+  farmer1: { name: "Farmer 1", district: "Jamtara" },
+  farmer2: { name: "Farmer 2", district: "Deoghar" },
+  farmer3: { name: "Farmer 3", district: "Dumka" },
+  farmer4: { name: "Farmer 4", district: "Giridih" },
+  farmer5: { name: "Farmer 5", district: "Ranchi" }
+};
+
+let computedFarmers = [];
+let allLoans = {};
+
+function govLogin() {
+  const user = document.getElementById("govUser").value.trim().toLowerCase();
+  const pass = document.getElementById("govPass").value.trim();
+
+  if ((user === "govadmin" || user === "admin") && pass === "gov1234") {
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("govDashboard").classList.remove("hidden");
+    document.getElementById("loginMsg").innerText = "";
+    loadAllGovData();
+    listenSensorsForGov();
+  } else {
+    document.getElementById("loginMsg").innerText = "Invalid Officer ID or Password.";
+  }
+}
+
+function govLogout() {
+  document.getElementById("govDashboard").classList.add("hidden");
+  document.getElementById("loginSection").classList.remove("hidden");
+  document.getElementById("govPass").value = "";
+}
+
+function switchTab(tab) {
+  ["credit", "loans", "sensors"].forEach(t => {
+    document.getElementById("panel" + t.charAt(0).toUpperCase() + t.slice(1)).classList.add("hidden");
+    document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove("active");
+  });
+
+  document.getElementById("panel" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove("hidden");
+  document.getElementById("tab" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
+}
+
+async function loadAllGovData() {
+  try {
+    const [ordersSnap, usersSnap, scoresSnap, loansSnap] = await Promise.all([
+      db.ref("orders").once("value"),
+      db.ref("users").once("value"),
+      db.ref("farmer_credit_scores").once("value"),
+      db.ref("loans").once("value")
+    ]);
+
+    const orders = ordersSnap.val() || {};
+    const users = usersSnap.val() || {};
+    const savedScores = scoresSnap.val() || {};
+    allLoans = loansSnap.val() || {};
+
+    const farmerMap = { ...defaultFarmers };
+    Object.entries(users).forEach(([key, val]) => {
+      if (val && val.role === "farmer") {
+        farmerMap[key] = { name: val.name || key, district: val.district || "Verified" };
+      }
+    });
+
+    const orderList = Object.values(orders);
+    document.getElementById("statOrders").innerText = orderList.length;
+
+    computedFarmers = Object.entries(farmerMap).map(([farmerId, info]) => {
+      const farmerOrders = orderList.filter(o => o && o.farmerId === farmerId);
+      const acceptedOrders = farmerOrders.filter(o => o.status === "Accepted" || o.status === "Order Placed");
+      const totalSales = acceptedOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
+      let calculatedScore = 580 + (acceptedOrders.length * 25) + Math.floor(totalSales / 200);
+      if (calculatedScore > 900) calculatedScore = 900;
+
+      const finalScore = savedScores[farmerId]?.score ? Number(savedScores[farmerId].score) : calculatedScore;
+
+      let eligibility = "Not Eligible (< 620)";
+      let maxLoan = 0;
+      if (finalScore >= 750) {
+        eligibility = "High Priority (Up to ₹2,00,000)";
+        maxLoan = 200000;
+      } else if (finalScore >= 650) {
+        eligibility = "Eligible (Up to ₹1,00,000)";
+        maxLoan = 100000;
+      } else if (finalScore >= 600) {
+        eligibility = "Basic KCC (Up to ₹40,000)";
+        maxLoan = 40000;
+      }
+
+      return {
+        farmerId,
+        name: info.name,
+        district: info.district,
+        ordersCount: acceptedOrders.length,
+        totalSales,
+        creditScore: finalScore,
+        eligibility,
+        maxLoan
+      };
+    });
+
+    updateOverviewStats();
+    renderFarmersTable();
+    populateFarmerDropdown();
+    renderLoansTable();
+
+  } catch (err) {
+    console.error("Firebase Sync Error:", err);
+  }
+}
+
+function updateOverviewStats() {
+  document.getElementById("statFarmers").innerText = computedFarmers.length;
+
+  if (computedFarmers.length > 0) {
+    const avg = Math.round(
+      computedFarmers.reduce((sum, f) => sum + f.creditScore, 0) / computedFarmers.length
+    );
+    document.getElementById("statAvgScore").innerText = avg + " / 900";
+  }
+
+  const eligibleCount = computedFarmers.filter(f => f.creditScore >= 600).length;
+  document.getElementById("statEligible").innerText = eligibleCount + " Farmers";
+}
+
+function renderFarmersTable() {
+  const tbody = document.getElementById("farmersTableBody");
+  const query = (document.getElementById("searchFarmer").value || "").toLowerCase();
+
+  const filtered = computedFarmers.filter(f =>
+    f.name.toLowerCase().includes(query) || f.farmerId.toLowerCase().includes(query)
+  );
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7">No matching farmers found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(f => {
+    let pillClass = "score-low";
+    if (f.creditScore >= 750) pillClass = "score-high";
+    else if (f.creditScore >= 620) pillClass = "score-mid";
+
+    return `
+      <tr>
+        <td><b>${escapeHTML(f.farmerId)}</b></td>
+        <td>${escapeHTML(f.name)}</td>
+        <td>${f.ordersCount}</td>
+        <td>₹${f.totalSales}</td>
+        <td><span class="score-pill ${pillClass}">${f.creditScore} / 900</span></td>
+        <td>${escapeHTML(f.eligibility)}</td>
+        <td>
+          <div class="action-group">
+            <button type="button" class="teal" onclick="adjustCreditScore('${f.farmerId}', ${f.creditScore})">Edit Score</button>
+            <button type="button" onclick="quickSelectForLoan('${f.farmerId}', ${f.maxLoan})">Grant Loan</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function adjustCreditScore(farmerId, currentScore) {
+  const input = prompt(`Enter updated Credit Score (300 - 900) for ${farmerId}:`, currentScore);
+  if (input === null) return;
+
+  const newScore = Number(input);
+  if (!Number.isFinite(newScore) || newScore < 300 || newScore > 900) {
+    alert("Please enter a valid credit score between 300 and 900.");
+    return;
+  }
+
+  db.ref("farmer_credit_scores/" + farmerId).set({
+    score: newScore,
+    updatedAt: Date.now(),
+    verifiedBy: "Government Officer"
+  }).then(() => {
+    loadAllGovData();
+  });
+}
+
+function populateFarmerDropdown() {
+  const select = document.getElementById("loanFarmerSelect");
+  select.innerHTML = computedFarmers.map(f =>
+    `<option value="${f.farmerId}">${escapeHTML(f.name)} (${f.farmerId}) — Score: ${f.creditScore}</option>`
+  ).join("");
+}
+
+function quickSelectForLoan(farmerId, suggestedAmount) {
+  switchTab("loans");
+  document.getElementById("loanFarmerSelect").value = farmerId;
+  document.getElementById("loanAmount").value = suggestedAmount || 25000;
+}
+
+function createLoanRecord() {
+  const farmerId = document.getElementById("loanFarmerSelect").value;
+  const scheme = document.getElementById("loanScheme").value;
+  const amount = Number(document.getElementById("loanAmount").value);
+
+  if (!farmerId || !amount || amount <= 0) {
+    alert("Please enter a valid loan amount.");
+    return;
+  }
+
+  const farmerObj = computedFarmers.find(f => f.farmerId === farmerId);
+  const score = farmerObj ? farmerObj.creditScore : 600;
+
+  if (score < 600) {
+    const proceed = confirm(`Warning: ${farmerId} has a low credit score (${score}). Do you still want to sanction this loan?`);
+    if (!proceed) return;
+  }
+
+  const loanData = {
+    farmerId: farmerId,
+    farmerName: farmerObj ? farmerObj.name : farmerId,
+    scheme: scheme,
+    amount: amount,
+    creditScore: score,
+    status: "Approved",
+    sanctionedDate: new Date().toLocaleDateString(),
+    createdAt: Date.now()
+  };
+
+  db.ref("loans").push(loanData).then(() => {
+    document.getElementById("loanAmount").value = "";
+    alert("Loan sanctioned and recorded in Firebase!");
+    loadAllGovData();
+  });
+}
+
+function renderLoansTable() {
+  const tbody = document.getElementById("loansTableBody");
+  const entries = Object.entries(allLoans);
+
+  if (!entries.length) {
+    tbody.innerHTML = `<tr><td colspan="7">No loans sanctioned yet. Use the form above to grant a loan.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = entries.reverse().map(([loanKey, loan]) => {
+    const status = loan.status || "Pending";
+    let statusClass = "status-pending";
+    if (status === "Approved") statusClass = "status-approved";
+    if (status === "Rejected") statusClass = "status-rejected";
+
+    return `
+      <tr>
+        <td><small>${escapeHTML(loanKey.slice(-6).toUpperCase())}</small></td>
+        <td><b>${escapeHTML(loan.farmerName || loan.farmerId)}</b></td>
+        <td>${escapeHTML(loan.scheme || "Agri Loan")}</td>
+        <td>₹${Number(loan.amount) || 0}</td>
+        <td><b>${loan.creditScore || "--"}</b></td>
+        <td><span class="status-badge ${statusClass}">${escapeHTML(status)}</span></td>
+        <td>
+          <div class="action-group">
+            <button type="button" onclick="updateLoanStatus('${loanKey}', 'Approved')">Approve</button>
+            <button type="button" class="danger" onclick="updateLoanStatus('${loanKey}', 'Rejected')">Reject</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function updateLoanStatus(loanKey, status) {
+  db.ref("loans/" + loanKey).update({ status }).then(() => {
+    loadAllGovData();
+  });
+}
+
+function listenSensorsForGov() {
+  db.ref("sensors").on("value", snap => {
+    const data = snap.val();
+    const box = document.getElementById("govSensorBox");
+
+    if (!data) {
+      box.innerHTML = "<p>No active ESP32 sensor readings found in Firebase.</p>";
+      return;
+    }
+
+    box.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:15px;">
+        <div><span style="color:#94a3b8; font-size:12px;">TEMPERATURE</span><h3 style="color:white; margin:6px 0 0;">${data.temperature ?? "--"} °C</h3></div>
+        <div><span style="color:#94a3b8; font-size:12px;">HUMIDITY</span><h3 style="color:white; margin:6px 0 0;">${data.humidity ?? "--"} %</h3></div>
+        <div><span style="color:#94a3b8; font-size:12px;">SOIL MOISTURE</span><h3 style="color:white; margin:6px 0 0;">${data.soil ?? "--"} %</h3></div>
+        <div><span style="color:#94a3b8; font-size:12px;">MQ-2 GAS</span><h3 style="color:white; margin:6px 0 0;">${data.mq2 ?? "--"}</h3></div>
+        <div><span style="color:#94a3b8; font-size:12px;">WATER TURBIDITY</span><h3 style="color:white; margin:6px 0 0;">${data.turbidity ?? data.water ?? "--"}</h3></div>
+      </div>
+    `;
+  });
+}
+
+function escapeHTML(val) {
+  return String(val ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+</script>
+
+</body>
+</html>

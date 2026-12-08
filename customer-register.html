@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Agri Connect - Customer Registration</title>
+<style>
+:root{
+  --navy:#101d35;
+  --teal:#12b8a6;
+  --bg:#f3f6fa;
+  --text:#1c2b40;
+  --white:#fff;
+  --border:#e5eaf1;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+}
+.card{
+  background:var(--white);
+  padding:30px;
+  border-radius:20px;
+  width:100%;
+  max-width:400px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  border:1px solid var(--border);
+}
+h2{color:var(--navy);text-align:center;margin-top:0}
+p.subtitle{color:#718096;text-align:center;font-size:14px;margin-bottom:25px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px;color:var(--navy)}
+input{
+  width:100%;
+  padding:14px;
+  margin-bottom:20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:16px;
+}
+input:focus{outline:2px solid var(--teal)}
+button{
+  width:100%;
+  padding:14px;
+  background:var(--teal);
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:active{transform:scale(0.98)}
+.back-link{
+  display:block;
+  text-align:center;
+  margin-top:20px;
+  color:var(--teal);
+  text-decoration:none;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Create Account</h2>
+  <p class="subtitle">Join Smart Agri Connect as a Customer</p>
+  
+  <label>Full Name</label>
+  <input type="text" id="customerName" placeholder="Enter your full name">
+  
+  <label>Mobile Number</label>
+  <input type="tel" id="customerMobile" placeholder="Enter 10-digit mobile number">
+  
+  <label>Create Username</label>
+  <input type="text" id="customerUsername" placeholder="Choose a username">
+  
+  <label>Password</label>
+  <input type="password" id="customerPassword" placeholder="Create a password">
+  
+  <button onclick="registerCustomer()">REGISTER</button>
+  
+  <a href="customer-portal.html" class="back-link">Back to Customer Login</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  databaseURL: "https://agrimarket-fe9e5-default-rtdb.firebaseio.com/"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+function registerCustomer(){
+  const name = document.getElementById("customerName").value.trim();
+  const mobile = document.getElementById("customerMobile").value.trim();
+  const username = document.getElementById("customerUsername").value.trim().toLowerCase();
+  const password = document.getElementById("customerPassword").value.trim();
+
+  if(!name || !mobile || !username || !password){
+    alert("Kripya sabhi fields bharein!");
+    return;
+  }
+
+  const customerData = {
+    name: name,
+    mobile: mobile,
+    username: username,
+    password: password,
+    role: "customer"
+  };
+
+  database.ref("users/" + username).set(customerData)
+  .then(() => {
+    alert("Registration Successful! Ab aap login kar sakte hain.");
+    window.location.href = "customer-portal.html";
+  })
+  .catch((error) => {
+    console.error(error);
+    alert("Registration failed. Fir se koshish karein.");
+  });
+}
+</script>
+
+</body>
+</html>

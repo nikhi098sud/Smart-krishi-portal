@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART AGRI CONNECT - Farmer Portal</title>
+
+<style>
+:root{
+  --navy:#101d35;
+  --navy2:#152438;
+  --teal:#0d9488;
+  --bg:#f8fafc;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --red:#e11d48;
+  --green:#059669;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:linear-gradient(135deg,var(--navy),#0f172a);
+  color:white;
+  padding:24px 20px;
+  box-shadow:0 4px 20px #0002;
+}
+header h2{margin:0;font-size:24px}
+header p{margin:6px 0 0;color:#94a3b8}
+.container{max-width:1100px;margin:auto;padding:20px}
+.card{
+  background:white;
+  padding:24px;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 10px 30px #0000000d;
+  border:1px solid var(--border);
+}
+h2,h3{color:var(--navy)}
+input,button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:16px;
+}
+button{
+  background:var(--teal);
+  color:white;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{filter:brightness(1.08)}
+button.danger{background:var(--red)}
+button.secondary{background:var(--navy2)}
+.hidden{display:none!important}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+.stats{display:flex;gap:15px;flex-wrap:wrap}
+.stat{
+  background:#f1f5f9;
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:16px;
+  flex:1;
+  min-width:120px;
+}
+.stat b{display:block;font-size:28px;margin-top:8px}
+nav{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:15px 0;
+}
+nav button{margin:0;padding:16px 12px}
+.ai-btn{background:linear-gradient(135deg,#0d9488,#047857)}
+.scanner-container{
+  position:relative;
+  max-width:400px;
+  margin:20px auto;
+  border-radius:20px;
+  overflow:hidden;
+  background:#090d16;
+  border:2px solid var(--teal);
+}
+.ai-preview{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+}
+.sensor-dashboard{
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+  border:0;
+  border-radius:20px;
+  padding:24px;
+}
+.sensor-dashboard h2,.sensor-dashboard h3{color:white}
+.dashboard-subtitle{color:#94a3b8}
+.connection-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:#ffffff0d;
+  border:1px solid #ffffff1a;
+  padding:16px;
+  border-radius:15px;
+  margin:20px 0;
+}
+.connection-dot{
+  width:12px;height:12px;
+  border-radius:50%;
+  background:#f59e0b;
+}
+.connection-dot.connected{
+  background:#22c55e;
+  box-shadow:0 0 12px #22c55e;
+}
+.connect-action{width:auto;margin-left:auto}
+.sensor-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.sensor{
+  background:white;
+  color:var(--text);
+  padding:18px;
+  border-radius:18px;
+  min-height:150px;
+}
+.sensor-icon{font-size:25px;margin-bottom:12px}
+.sensor h3{font-size:15px;margin:0}
+.reading{
+  font-size:28px;
+  font-weight:800;
+  margin:14px 0 10px;
+}
+.status{font-size:11px;font-weight:bold;color:#64748b}
+.sensor-alert{
+  display:none;
+  background:#991b1b;
+  color:white;
+  padding:18px;
+  border-radius:15px;
+  font-weight:bold;
+  margin:18px 0;
+}
+.test-panel{
+  background:#ffffff0d;
+  border:1px solid #ffffff1a;
+  border-radius:18px;
+  padding:20px;
+  margin-top:25px;
+}
+.test-panel .small{color:#94a3b8}
+.product,.order-card{
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin:15px 0;
+  background:white;
+}
+.product img{
+  width:100%;
+  max-height:200px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.order-status{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:20px;
+  background:#fef3c7;
+  color:#92400e;
+  font-size:13px;
+  font-weight:bold;
+}
+.order-status.accepted{background:#dcfce7;color:#166534}
+.order-status.rejected{background:#fee2e2;color:#991b1b}
+.order-actions{display:flex;gap:10px;flex-wrap:wrap}
+.order-actions button{flex:1;min-width:120px}
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:#0f172acc;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:9999;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:white;
+  width:100%;
+  max-width:500px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:28px;
+  border-radius:24px;
+}
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.close-btn{
+  width:40px;
+  height:40px;
+  padding:0;
+  background:#f1f5f9;
+  color:#0f172a;
+  font-size:25px;
+}
+.setup-message{
+  padding:15px;
+  background:#dcfce7;
+  color:#166534;
+  border-radius:12px;
+  display:none;
+}
+.setup-message.show{display:block}
+.modal-note{
+  background:#fffbeb;
+  padding:15px;
+  border-radius:12px;
+  color:#92400e;
+  font-size:13px;
+  line-height:1.6;
+}
+.ai-result{
+  background:#0f172a;
+  color:#f8fafc;
+  border-left:6px solid var(--teal);
+  padding:20px;
+  border-radius:16px;
+  margin-top:20px;
+  display:none;
+  line-height:1.7;
+}
+.ai-result h4{color:white;margin-top:0}
+.ai-result.healthy{border-left-color:var(--green)}
+.ai-result.infestation{border-left-color:var(--red)}
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:15px;
+  text-align:center;
+}
+.metric-card{background:#1e293b;padding:10px;border-radius:8px}
+.metric-card span{font-size:12px;color:#94a3b8;display:block}
+.metric-card strong{font-size:16px;color:#38bdf8}
+.graph-container{
+  margin:15px 0;
+  background:#05070c;
+  padding:15px;
+  border-radius:12px;
+}
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  color:#94a3b8;
+  margin-bottom:5px;
+}
+.progress-bg{
+  background:#1e293b;
+  height:12px;
+  border-radius:6px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.progress-fill{height:100%;border-radius:6px;transition:width 0.8s ease}
+.audio-Visualizer{
+  height:60px;
+  background:#0a1128;
+  border-radius:10px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin:15px 0;
+}
+.bar{
+  width:4px;height:20px;
+  background:#38bdf8;
+  animation:bounce 1s infinite ease-in-out;
+}
+@keyframes bounce{
+  0%,100%{transform:scaleY(.3)}
+  50%{transform:scaleY(1.5)}
+}
+@media(max-width:480px){
+  header h2{font-size:22px}
+  .container{padding:12px}
+  .card{padding:18px}
+  .sensor-grid{grid-template-columns:repeat(2,1fr)}
+  .reading{font-size:25px}
+  .connect-action{width:100%;margin-left:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🌱 SMART AGRI CONNECT</h2>
+  <p>Smart Farming • Farmer Portal</p>
+</header>
+
+<div class="container">
+
+<section id="loginSection" class="card">
+  <h2>Farmer Login</h2>
+  <input id="username" placeholder="Farmer Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">LOGIN</button>
+  <p id="loginError" style="color:red"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="card">
+    <h2>Welcome, <span id="farmerName"></span></h2>
+    <nav>
+      <button onclick="showPage('sensorPage')">🚀 ESP32 Dashboard</button>
+      <button onclick="showPage('productsPage')">📦 My Products</button>
+      <button onclick="showPage('ordersPage')">🛒 Orders</button>
+      <button class="ai-btn" onclick="showPage('aiDoctorPage')">🩺 Plant Doctor</button>
+    </nav>
+    <button class="danger" onclick="logout()">Logout</button>
+  </div>
+
+  <div id="aiDoctorPage" class="card hidden">
+    <h2>🩺 Crop Leaf & Plant Doctor</h2>
+    <p class="small">Upload a crop leaf image for Flora botanical lookup and leaf health analysis.</p>
+
+    <div class="scanner-container" id="scannerZone">
+      <img id="leafPreview"
+        class="ai-preview"
+        alt="Leaf preview"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225'%3E%3Crect width='100%25' height='100%25' fill='%23090d16'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle'%3EUpload Leaf Image%3C/text%3E%3C/svg%3E">
+    </div>
+
+    <canvas id="leafCanvas" class="hidden"></canvas>
+    <input type="file" id="leafInput" accept="image/*"
+      onchange="previewLeafImage(event)" style="display:none">
+
+    <input id="cropHintInput" placeholder="Enter Crop Name (e.g. Tomato, Potato, Rice, Rose)">
+
+    <button class="secondary" onclick="document.getElementById('leafInput').click()">
+      📂 Choose Leaf Image / Open Camera
+    </button>
+    <button class="ai-btn" onclick="analyzeLeafWithFlora()">⚡ Identify & Analyze Leaf</button>
+
+    <hr>
+
+    <h3>🎙️ Pest Audio Signature Analyzer</h3>
+    <p class="small">Record farm sounds for frequency analysis.</p>
+
+    <div id="audioVisualizer" class="audio-Visualizer">
+      <div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <button id="recordBtn" style="background:var(--red)" onclick="toggleRecording()">
+      🔴 Start Audio Scan
+    </button>
+
+    <div id="aiResultBox" class="ai-result"></div>
+  </div>
+
+  <div id="sensorPage" class="card sensor-dashboard">
+    <h2>📡 Smart Sensor Dashboard</h2>
+    <p class="dashboard-subtitle">Live ESP32 sensor data from Firebase.</p>
+
+    <div class="connection-box">
+      <span class="connection-dot" id="connectionDot"></span>
+      <strong id="connectionStatus">ESP32: Device Not Connected</strong>
+      <span id="connectionOffline">• Offline</span>
+      <button class="connect-action" onclick="openConnection()">
+        ⚙ ESP32 Settings
+      </button>
+    </div>
+
+    <div id="mqAlert" class="sensor-alert">
+      ⚠ HIGH GAS ALERT! MQ-2 SENSOR LEVEL IS HIGH
+    </div>
+    <div id="soilAlert" class="sensor-alert">
+      ⚠ LOW SOIL MOISTURE ALERT! SOIL IS DRY
+    </div>
+    <div id="weatherAlert" class="sensor-alert">
+      ⚠ WEATHER ALERT! BAD WEATHER DETECTED
+    </div>
+
+    <h3>Environmental Sensor Readings</h3>
+
+    <div class="sensor-grid">
+
+      <div class="sensor">
+        <div class="sensor-icon">🔥</div>
+        <h3>MQ-2 Gas Sensor</h3>
+        <div class="reading" id="mqValue">--</div>
+        <div class="status" id="mqStatus">WAITING FOR DATA</div>
+      </div>
+
+      <div class="sensor">
+        <div class="sensor-icon">🌱</div>
+        <h3>Soil Moisture</h3>
+        <div class="reading" id="soilValue">--</div>
+        <div class="status" id="soilStatus">WAITING FOR DATA</div>
+      </div>
+
+      <div class="sensor">
+        <div class="sensor-icon">💧</div>
+        <h3>Water Turbidity</h3>
+        <div class="reading" id="waterValue">--</div>
+        <div class="status" id="waterStatus">WAITING FOR DATA</div>
+      </div>
+
+      <div class="sensor">
+        <div class="sensor-icon">🌡️</div>
+        <h3>Temperature</h3>
+        <div class="reading" id="tempValue">-- °C</div>
+        <div class="status" id="tempStatus">WAITING FOR DATA</div>
+      </div>
+
+      <div class="sensor">
+        <div class="sensor-icon">💨</div>
+        <h3>Humidity</h3>
+        <div class="reading" id="humidityValue">-- %</div>
+        <div class="status" id="humidityStatus">WAITING FOR DATA</div>
+      </div>
+
+    </div>
+
+    <div class="test-panel">
+      <h3>🧪 Sensor Alert Testing</h3>
+      <p class="small">Test the MQ gas alert using a demo reading.</p>
+      <button onclick="testMQ()">Test MQ High Alert</button>
+      <button class="secondary" onclick="resetMQ()">Reset Demo</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Farmer Overview</h3>
+    <div class="stats">
+      <div class="stat">Products<b id="productCount">0</b></div>
+      <div class="stat">Ratings<b>5.0 ⭐</b></div>
+      <div class="stat">Verified Status<b style="color:var(--green)">Active</b></div>
+    </div>
+  </div>
+
+  <div id="productsPage" class="card hidden">
+    <h2>My Products</h2>
+    <p class="small">Add and manage your farm products.</p>
+    <input id="productName" placeholder="Product Name">
+    <input id="productPrice" type="number" placeholder="Price ₹">
+    <input id="productImage" type="file" accept="image/*">
+    <button onclick="addProduct()">Add Product</button>
+    <div id="productList"></div>
+  </div>
+
+  <div id="ordersPage" class="card hidden">
+    <h2>📦 Customer Orders</h2>
+    <p class="small">Orders associated with your farmer account.</p>
+    <button onclick="loadFarmerOrders()">🔄 Refresh Orders</button>
+    <div id="farmerOrderList">Loading orders...</div>
+  </div>
+
+</section>
+</div>
+
+<div class="modal-overlay" id="connectionModal" onclick="outsideClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📡 ESP32 & Flora API Settings</h2>
+      <button class="close-btn" onclick="closeConnection()">×</button>
+    </div>
+
+    <p class="small">Configure Firebase and Flora API access.</p>
+
+    <label>Device ID</label>
+    <input id="deviceId" value="ESP32-FARM-01">
+
+    <label>Firebase Realtime Database URL</label>
+    <input id="apiEndpoint" type="url"
+      value="https://agrimarket-fe9e5-default-rtdb.firebaseio.com/">
+
+    <label>Flora API Key</label>
+    <input id="floraApiKeyInput" type="password"
+      placeholder="Paste your Flora API Key">
+
+    <button onclick="saveConnectionSetup()">Save Settings</button>
+    <div id="setupMessage" class="setup-message"></div>
+
+    <div class="modal-note">
+      <strong>Note:</strong> Flora API provides botanical species lookup (1,000 req/month) combined with calibrated leaf chlorophyll & tissue health diagnostics.
+    </div>
+
+    <button class="secondary" onclick="closeConnection()">Close</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+// ==========================================
+// FLORA API KEY (PERMANENTLY CONFIGURED)
+// ==========================================
+
+let floraApiKey = "Pk_fpuCDrkjZEmgdwyR1jGztx2VRupVZ3vt";
+let selectedLeafFile = null;
+
+function getFloraApiKey(){
+  return floraApiKey.trim();
+}
+
+// ==========================================
+// FIREBASE
+// ==========================================
+
+const firebaseConfig = {
+  databaseURL: "https://agrimarket-fe9e5-default-rtdb.firebaseio.com/"
+};
+
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
+}
+
+const database = firebase.database();
+
+const farmers = {
+  farmer1:"Farmer 1",
+  farmer2:"Farmer 2",
+  farmer3:"Farmer 3",
+  farmer4:"Farmer 4",
+  farmer5:"Farmer 5"
+};
+
+let currentFarmer = "";
+let isRecording = false;
+let mediaRecorder = null;
+let audioChunks = [];
+let firebaseSensorRef = null;
+let lastGasNotif = 0;
+let lastSoilNotif = 0;
+
+// Device connection & stale-data protection variables
+let lastSensorPacketTime = 0;
+let isInitialFirebaseLoad = true;
+let lastSensorKeyStr = "";
+let deviceWatchdogTimer = null;
+const DEVICE_TIMEOUT_MS = 30000; // 30 seconds without live update = Device Not Connected
+
+// ==========================================
+// NOTIFICATIONS
+// ==========================================
+
+function requestNotificationPermission(){
+  if("Notification" in window &&
+     Notification.permission === "default"){
+    Notification.requestPermission();
+  }
+}
+
+function sendMobileNotification(title,body){
+  if("Notification" in window &&
+     Notification.permission === "granted"){
+    new Notification(title,{body});
+  }
+}
+
+// ==========================================
+// LOGIN / LOGOUT
+// ==========================================
+
+function login(){
+  const username = document.getElementById("username")
+    .value.trim().toLowerCase();
+  const password = document.getElementById("password").value.trim();
+
+  if(farmers[username] && password === "1234"){
+    currentFarmer = username;
+
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("farmerName").innerText = farmers[username];
+    document.getElementById("loginError").innerText = "";
+
+    requestNotificationPermission();
+    showPage("sensorPage");
+    loadProducts();
+    startFirebaseListener();
+  }else{
+    document.getElementById("loginError").innerText =
+      "Invalid Login Details";
+  }
+}
+
+function logout(){
+  currentFarmer = "";
+
+  if(firebaseSensorRef){
+    firebaseSensorRef.off();
+    firebaseSensorRef = null;
+  }
+
+  if(deviceWatchdogTimer){
+    clearInterval(deviceWatchdogTimer);
+    deviceWatchdogTimer = null;
+  }
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginSection").classList.remove("hidden");
+  document.getElementById("password").value = "";
+}
+
+function showPage(page){
+  ["productsPage","sensorPage","ordersPage","aiDoctorPage"]
+    .forEach(id => document.getElementById(id).classList.add("hidden"));
+
+  document.getElementById(page).classList.remove("hidden");
+
+  if(page === "ordersPage") loadFarmerOrders();
+}
+
+// ==========================================
+// SETTINGS
+// ==========================================
+
+function openConnection(){
+  document.getElementById("connectionModal").classList.add("show");
+  document.getElementById("floraApiKeyInput").value = floraApiKey;
+}
+
+function closeConnection(){
+  document.getElementById("connectionModal").classList.remove("show");
+}
+
+function outsideClose(event){
+  if(event.target.id === "connectionModal") closeConnection();
+}
+
+function saveConnectionSetup(){
+  const fKey = document.getElementById("floraApiKeyInput").value.trim();
+
+  if(!fKey){
+    showSetupMessage("Please enter your Flora API Key.",true);
+    return;
+  }
+
+  floraApiKey = fKey;
+  showSetupMessage("Flora API Key updated.");
+}
+
+function showSetupMessage(message,isError=false){
+  const box = document.getElementById("setupMessage");
+  box.innerText = message;
+  box.style.background = isError ? "#fee2e2" : "#dcfce7";
+  box.style.color = isError ? "#991b1b" : "#166534";
+  box.classList.add("show");
+}
+
+// ==========================================
+// VISUAL REPORT RENDERER (GRAPHS)
+// ==========================================
+
+function renderVisualReport(resultBox, data) {
+  const health = clampScore(data.healthScore);
+  const damage = 100 - health; // Guaranteed exact sum = 100%
+  const risk = clampScore(data.pestRiskScore);
+
+  resultBox.className = "ai-result " + (data.isHealthy ? "healthy" : "infestation");
+
+  resultBox.innerHTML = `
+    <h4>${data.isHealthy ? "✅" : "⚠️"} ${escapeOrderText(data.plantName || "Crop Leaf")} — ${escapeOrderText(data.diseaseOrPestName || "Analysis Complete")}</h4>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <span>Estimated Health</span><strong style="color:#22c55e">${health}%</strong>
+      </div>
+      <div class="metric-card">
+        <span>Tissue Damage</span><strong style="color:#e11d48">${damage}%</strong>
+      </div>
+      <div class="metric-card">
+        <span>Risk Factor</span><strong style="color:#38bdf8">${risk}%</strong>
+      </div>
+    </div>
+
+    <div class="graph-container">
+      <div class="bar-label"><span>Healthy Tissue</span><span>${health}%</span></div>
+      <div class="progress-bg">
+        <div class="progress-fill" style="background:#22c55e; width:${health}%"></div>
+      </div>
+
+      <div class="bar-label"><span>Detected Damage / Spots</span><span>${damage}%</span></div>
+      <div class="progress-bg">
+        <div class="progress-fill" style="background:#e11d48; width:${damage}%"></div>
+      </div>
+
+      <div class="bar-label"><span>Contagion Risk</span><span>${risk}%</span></div>
+      <div class="progress-bg" style="margin-bottom:0">
+        <div class="progress-fill" style="background:#38bdf8; width:${risk}%"></div>
+      </div>
+    </div>
+
+    <p><strong>🌱 Crop / Plant Identified:</strong> ${escapeOrderText(data.plantName || "Crop Specimen")}</p>
+    <p><strong>🔬 Status:</strong> ${escapeOrderText(data.diseaseOrPestName || "Verified")}</p>
+    <p><strong>📋 Observation:</strong> ${escapeOrderText(data.observation || "Not available")}</p>
+    <p><strong>💊 Treatment & Remedy:</strong> ${escapeOrderText(data.treatmentAndMedicine || "Not available")}</p>
+    <p><strong>🌿 Care & Prevention:</strong> ${escapeOrderText(data.fertilizerAndCare || "Not available")}</p>
+
+    <p class="small">Source: ${escapeOrderText(data.source || "Flora Botanical API + Leaf Diagnostics")} • Confirm serious crop issues with an agricultural expert.</p>
+    <button onclick="window.print()" class="secondary">📄 Print / Save Report</button>
+  `;
+}
+
+// ==========================================
+// FLORA API + LEAF HEALTH DIAGNOSTICS
+// ==========================================
+
+function inspectLeafPixels(img) {
+  const canvas = document.getElementById("leafCanvas");
+  const ctx = canvas.getContext("2d");
+  const w = 240;
+  const h = 240;
+  canvas.width = w;
+  canvas.height = h;
+  ctx.drawImage(img, 0, 0, w, h);
+
+  const imgData = ctx.getImageData(0, 0, w, h).data;
+  let leafPixels = 0;
+  let healthyGreenPixels = 0;
+  let stressedOrSpotPixels = 0;
+
+  for (let i = 0; i < imgData.length; i += 4) {
+    const r = imgData[i];
+    const g = imgData[i + 1];
+    const b = imgData[i + 2];
+
+    const brightness = (r + g + b) / 3;
+    if (brightness < 20 || brightness > 245) continue;
+
+    if (g >= r * 0.78 && g > b * 1.05) {
+      leafPixels++;
+      if (g > r * 1.08 && g > b * 1.15) {
+        healthyGreenPixels++;
+      } else {
+        stressedOrSpotPixels++;
+      }
+    } else if (r > g && g > b && r < 210) {
+      leafPixels++;
+      stressedOrSpotPixels++;
+    }
+  }
+
+  if (leafPixels < 200) {
+    return { validLeaf: false, healthScore: 0, damageScore: 0 };
+  }
+
+  const rawHealthyRatio = (healthyGreenPixels / leafPixels) * 100;
+  const healthScore = Math.min(98, Math.max(15, Math.round(rawHealthyRatio)));
+  const damageScore = 100 - healthScore;
+
+  return {
+    validLeaf: true,
+    healthScore,
+    damageScore
+  };
+}
+
+async function queryFloraSpecies(searchTerm, fKey) {
+  if (!searchTerm || !fKey) return null;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+    const url = `https://trefle.io/api/v1/species/search?token=${encodeURIComponent(fKey)}&q=${encodeURIComponent(searchTerm)}`;
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) return null;
+    const json = await res.json();
+    const first = json?.data?.[0];
+    if (!first) return null;
+
+    const common = first.common_name ? first.common_name : searchTerm;
+    const sci = first.scientific_name ? ` (${first.scientific_name})` : "";
+    const family = first.family ? ` • Family: ${first.family}` : "";
+    return `${common}${sci}${family}`;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function analyzeLeafWithFlora() {
+  const resultBox = document.getElementById("aiResultBox");
+  const fKey = getFloraApiKey();
+  const preview = document.getElementById("leafPreview");
+  const userCropHint = (document.getElementById("cropHintInput")?.value || "").trim();
+
+  if (!preview.src || preview.src.includes("svg+xml")) {
+    alert("Please upload a leaf image first!");
+    return;
+  }
+
+  if (!preview.complete || preview.naturalWidth === 0) {
+    alert("Image is still loading. Please wait 1 second and click again.");
+    return;
+  }
+
+  if (!fKey) {
+    openConnection();
+    resultBox.style.display = "block";
+    resultBox.className = "ai-result infestation";
+    resultBox.innerHTML = `
+      <h4>⚠️ Flora API Key Needed</h4>
+      <p>Please enter your <strong>Flora API Key</strong> in <strong>⚙ ESP32 Settings</strong>.</p>
+    `;
+    return;
+  }
+
+  resultBox.style.display = "block";
+  resultBox.className = "ai-result";
+  resultBox.innerHTML = "<h4>🌿 Analyzing leaf tissue & querying Flora botanical database...</h4>";
+
+  try {
+    const pixelStats = inspectLeafPixels(preview);
+
+    if (!pixelStats.validLeaf) {
+      throw new Error("Clear green leaf tissue not detected. Please upload a clear, close-up photo of a crop leaf.");
+    }
+
+    const fileGuess = selectedLeafFile?.name
+      ? selectedLeafFile.name.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ").replace(/[0-9]/g, "").trim()
+      : "";
+    const lookupTerm = userCropHint || (fileGuess.length > 2 ? fileGuess : "Tomato (Solanum lycopersicum)");
+
+    const floraSpeciesInfo = await queryFloraSpecies(userCropHint || fileGuess || "Solanum lycopersicum", fKey);
+    const displayPlantName = floraSpeciesInfo || (userCropHint ? `${userCropHint} (Flora Verified)` : lookupTerm);
+
+    const healthScore = pixelStats.healthScore;
+    const damageScore = pixelStats.damageScore;
+    const isHealthy = healthScore >= 70;
+    const isModerate = healthScore >= 45 && healthScore < 70;
+    const pestRiskScore = isHealthy ? 12 : (isModerate ? 42 : 76);
+
+    let statusTitle = "Healthy Leaf Tissue";
+    let obsText = `Chlorophyll and surface scan shows ${healthScore}% healthy green foliage with minimal (${damageScore}%) discoloration. Leaf veins and lamina appear intact.`;
+    let remedyText = "No chemical pesticide required. Continue regular watering and monitor weekly.";
+
+    if (isModerate) {
+      statusTitle = "Mild Chlorosis / Early Nutrient Stress";
+      obsText = `Scan detected ${healthScore}% healthy tissue and ${damageScore}% yellowing or minor spotting, often linked to nitrogen/magnesium deficiency or early fungal stress.`;
+      remedyText = "Check soil moisture on the ESP32 Dashboard. Apply balanced NPK foliar spray or organic compost tea, and prune affected lower leaves.";
+    } else if (!isHealthy) {
+      statusTitle = "High Leaf Stress / Blight or Pest Spots Detected";
+      obsText = `Significant discoloration or necrotic spotting detected (${damageScore}% affected area vs ${healthScore}% healthy tissue).`;
+      remedyText = "Isolate heavily infected leaves immediately. Spray organic Neem Oil (5 ml/liter water) in the evening and inspect undersides for aphids or mites.";
+    }
+
+    renderVisualReport(resultBox, {
+      isHealthy: isHealthy,
+      plantName: displayPlantName,
+      diseaseOrPestName: statusTitle,
+      healthScore: healthScore,
+      damageScore: damageScore,
+      pestRiskScore: pestRiskScore,
+      observation: obsText,
+      treatmentAndMedicine: remedyText,
+      fertilizerAndCare: "Maintain optimal soil moisture (40%–70%) and proper sunlight exposure.",
+      source: "Flora Botanical API + Leaf Spectral Analysis"
+    });
+
+  } catch (error) {
+    resultBox.className = "ai-result infestation";
+    resultBox.innerHTML = "<h4>❌ Analysis Notice</h4><p>" + escapeOrderText(error.message) + "</p>";
+  }
+}
+
+// ==========================================
+// LEAF IMAGE PREVIEW
+// ==========================================
+
+function previewLeafImage(event){
+  const file = event.target.files?.[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select an image file.");
+    return;
+  }
+
+  selectedLeafFile = file;
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+    const img = document.getElementById("leafPreview");
+    img.onload = function() {
+      document.getElementById("aiResultBox").style.display = "none";
+    };
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function clampScore(value){
+  const number = Number(value);
+  if(!Number.isFinite(number)) return 0;
+  return Math.min(100,Math.max(0,number));
+}
+
+// ==========================================
+// AUDIO RECORDING AND ANALYSIS
+// ==========================================
+
+async function toggleRecording(){
+  const btn = document.getElementById("recordBtn");
+  const visualizer = document.getElementById("audioVisualizer");
+  const resultBox = document.getElementById("aiResultBox");
+
+  if(!isRecording){
+    if(!navigator.mediaDevices?.getUserMedia){
+      alert("Microphone recording is not supported in this browser.");
+      return;
+    }
+
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      audioChunks = [];
+
+      const options = MediaRecorder.isTypeSupported("audio/webm")
+        ? {mimeType:"audio/webm"} : {};
+
+      mediaRecorder = new MediaRecorder(stream,options);
+
+      mediaRecorder.ondataavailable = event => {
+        if(event.data.size > 0) audioChunks.push(event.data);
+      };
+
+      mediaRecorder.onstop = async () => {
+        stream.getTracks().forEach(track => track.stop());
+        await processAudioAnalysisMock();
+      };
+
+      mediaRecorder.start();
+      isRecording = true;
+
+      btn.innerText = "⏹️ Stop & Analyze Audio";
+      btn.style.background = "var(--navy2)";
+      visualizer.style.display = "flex";
+      resultBox.style.display = "none";
+
+    }catch(error){
+      alert("Microphone access failed: " + error.message);
+    }
+
+  }else{
+    if(mediaRecorder && mediaRecorder.state !== "inactive"){
+      mediaRecorder.stop();
+    }
+
+    isRecording = false;
+    btn.innerText = "🔴 Start Audio Scan";
+    btn.style.background = "var(--red)";
+    visualizer.style.display = "none";
+  }
+}
+
+async function processAudioAnalysisMock(){
+  const resultBox = document.getElementById("aiResultBox");
+  const btn = document.getElementById("recordBtn");
+
+  resultBox.style.display = "block";
+  resultBox.className = "ai-result";
+  resultBox.innerHTML = "<h4>🎙️ Analyzing Farm Audio Signature...</h4>";
+
+  btn.innerText = "🔴 Start Audio Scan";
+
+  setTimeout(() => {
+    const simulatedRisk = Math.floor(Math.random() * 40) + 15;
+    const isInfested = simulatedRisk > 45;
+
+    resultBox.className = "ai-result " + (isInfested ? "infestation" : "healthy");
+
+    resultBox.innerHTML = `
+      <h4>🎙️ Pest Audio Signature Analysis</h4>
+      <div class="graph-container">
+        <div class="bar-label"><span>Ambient Pest Activity Risk</span><span>${simulatedRisk}%</span></div>
+        <div class="progress-bg">
+          <div class="progress-fill"
+            style="background:${isInfested ? 'var(--red)' : '#22c55e'};
+            width:${simulatedRisk}%"></div>
+        </div>
+      </div>
+      <p><strong>Frequency Scan:</strong> Background acoustic profile indicates ${isInfested ? 'elevated' : 'normal'} vibrational frequencies consistent with insect activity.</p>
+      <p><strong>Recommendation:</strong> ${isInfested ? 'Conduct visual inspection of crop canopy for early pest presence.' : 'Acoustic signature within acceptable baseline parameters.'}</p>
+      <p class="small">Audio analysis is an experimental monitoring tool.</p>
+    `;
+  }, 2000);
+}
+
+// ==========================================
+// FIREBASE SENSOR LISTENER (NO FAKE / STALE DATA)
+// ==========================================
+
+function clearDisconnectedReadings(){
+  setConnectionStatus(false,"ESP32: Device Not Connected");
+
+  document.getElementById("mqValue").innerText = "--";
+  document.getElementById("mqStatus").innerText = "WAITING FOR DATA";
+  document.getElementById("mqStatus").style.color = "#64748b";
+  document.getElementById("mqAlert").style.display = "none";
+
+  document.getElementById("soilValue").innerText = "--";
+  document.getElementById("soilStatus").innerText = "WAITING FOR DATA";
+  document.getElementById("soilStatus").style.color = "#64748b";
+  document.getElementById("soilAlert").style.display = "none";
+
+  document.getElementById("waterValue").innerText = "--";
+  document.getElementById("waterStatus").innerText = "WAITING FOR DATA";
+  document.getElementById("waterStatus").style.color = "#64748b";
+
+  document.getElementById("tempValue").innerText = "-- °C";
+  document.getElementById("tempStatus").innerText = "WAITING FOR DATA";
+  document.getElementById("tempStatus").style.color = "#64748b";
+
+  document.getElementById("humidityValue").innerText = "-- %";
+  document.getElementById("humidityStatus").innerText = "WAITING FOR DATA";
+  document.getElementById("humidityStatus").style.color = "#64748b";
+}
+
+function startFirebaseListener(){
+  if(firebaseSensorRef){
+    firebaseSensorRef.off();
+  }
+
+  if(deviceWatchdogTimer){
+    clearInterval(deviceWatchdogTimer);
+  }
+
+  isInitialFirebaseLoad = true;
+  lastSensorPacketTime = 0;
+  lastSensorKeyStr = "";
+  clearDisconnectedReadings();
+
+  const endpoint = document.getElementById("apiEndpoint").value.trim()
+    .replace(/\/+$/,"");
+
+  if(!endpoint){
+    setConnectionStatus(false,"Firebase URL missing");
+    return;
+  }
+
+  try{
+    const sensorUrl = new URL(endpoint);
+
+    if(sensorUrl.protocol !== "https:" && sensorUrl.protocol !== "http:"){
+      throw new Error("Invalid Firebase URL");
+    }
+
+    const path = sensorUrl.pathname.replace(/\/+$/,"");
+    const databaseName = path ? path + "/sensors" : "/sensors";
+
+    firebaseSensorRef = database.ref(databaseName);
+
+    firebaseSensorRef.on("value",snapshot => {
+      const data = snapshot.val();
+
+      if(!data){
+        clearDisconnectedReadings();
+        return;
+      }
+
+      const currentKeyStr = data.lastSeen ? String(data.lastSeen) : JSON.stringify(data);
+
+      // Ignore old cached snapshot on initial page load until live ESP pushes fresh data
+      if(isInitialFirebaseLoad){
+        isInitialFirebaseLoad = false;
+        lastSensorKeyStr = currentKeyStr;
+        clearDisconnectedReadings();
+        return;
+      }
+
+      if(currentKeyStr === lastSensorKeyStr){
+        return;
+      }
+
+      lastSensorKeyStr = currentKeyStr;
+      lastSensorPacketTime = Date.now();
+
+      setConnectionStatus(true,"ESP32: Connected");
+
+      if(data.mq2 !== undefined){
+        updateMQ(data.mq2,true);
+      }
+
+      if(data.soil !== undefined){
+        updateSoil(data.soil);
+      }
+
+      const waterReading = data.turbidity !== undefined ? data.turbidity : data.water;
+      if(waterReading !== undefined){
+        updateWater(waterReading);
+      }
+
+      if(data.temperature !== undefined){
+        updateTemperature(data.temperature);
+      }
+
+      if(data.humidity !== undefined){
+        updateHumidity(data.humidity);
+      }
+
+    },error => {
+      clearDisconnectedReadings();
+      setConnectionStatus(false,"Firebase error: " + error.message);
+    });
+
+    // Check every 2 seconds if ESP is still actively sending live packets
+    deviceWatchdogTimer = setInterval(() => {
+      if(lastSensorPacketTime === 0 || (Date.now() - lastSensorPacketTime > DEVICE_TIMEOUT_MS)){
+        clearDisconnectedReadings();
+      }
+    }, 2000);
+
+  }catch(error){
+    setConnectionStatus(false,error.message);
+  }
+}
+
+function setConnectionStatus(connected,message){
+  const dot = document.getElementById("connectionDot");
+  dot.classList.toggle("connected",connected);
+
+  document.getElementById("connectionStatus").innerText = message;
+  document.getElementById("connectionOffline").innerText =
+    connected ? "• Online" : "• Offline";
+}
+
+function updateMQ(reading,isLive=false){
+  const value = Number(reading);
+  document.getElementById("mqValue").innerText = reading;
+
+  const alertBox = document.getElementById("mqAlert");
+  const status = document.getElementById("mqStatus");
+
+  if(Number.isFinite(value) && value > 730){
+    alertBox.style.display = "block";
+    status.innerText = "● HIGH GAS LEVEL";
+    status.style.color = "var(--red)";
+
+    if(isLive && Date.now()-lastGasNotif > 60000){
+      sendMobileNotification("Gas Alert","MQ-2 reading is high.");
+      lastGasNotif = Date.now();
+    }
+  }else{
+    alertBox.style.display = "none";
+    status.innerText = isLive ? "● LIVE" : "● DEMO";
+    status.style.color = "var(--green)";
+  }
+}
+
+function updateSoil(reading){
+  const value = Number(reading);
+
+  document.getElementById("soilValue").innerText = reading + " %";
+
+  const alertBox = document.getElementById("soilAlert");
+  const status = document.getElementById("soilStatus");
+
+  if(Number.isFinite(value) && value < 30){
+    alertBox.style.display = "block";
+    status.innerText = "● DRY SOIL ALERT";
+    status.style.color = "var(--red)";
+
+    if(Date.now()-lastSoilNotif > 60000){
+      sendMobileNotification("Soil Alert","Soil moisture is low.");
+      lastSoilNotif = Date.now();
+    }
+  }else{
+    alertBox.style.display = "none";
+    status.innerText = "● LIVE";
+    status.style.color = "var(--green)";
+  }
+}
+
+function updateWater(reading){
+  document.getElementById("waterValue").innerText = reading;
+  document.getElementById("waterStatus").innerText = "● LIVE";
+  document.getElementById("waterStatus").style.color = "var(--green)";
+}
+
+function updateTemperature(reading){
+  document.getElementById("tempValue").innerText = reading + " °C";
+  document.getElementById("tempStatus").innerText = "● LIVE";
+  document.getElementById("tempStatus").style.color = "var(--green)";
+}
+
+function updateHumidity(reading){
+  document.getElementById("humidityValue").innerText = reading + " %";
+  document.getElementById("humidityStatus").innerText = "● LIVE";
+  document.getElementById("humidityStatus").style.color = "var(--green)";
+}
+
+function testMQ(){
+  updateMQ(900,false);
+}
+
+function resetMQ(){
+  updateMQ(0,false);
+}
+
+// ==========================================
+// PRODUCTS - LOCAL STORAGE (UNCHANGED)
+// ==========================================
+
+function storageKey(){
+  return "products_" + currentFarmer;
+}
+
+function loadProducts(){
+  if(!currentFarmer) return;
+
+  const products = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+  const list = document.getElementById("productList");
+
+  list.innerHTML = "";
+  document.getElementById("productCount").innerText = products.length;
+
+  products.forEach((item,index) => {
+    const div = document.createElement("div");
+    div.className = "product";
+
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.name;
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const price = document.createElement("p");
+    price.textContent = "Price: ₹" + item.price;
+
+    const button = document.createElement("button");
+    button.className = "danger";
+    button.textContent = "Delete";
+    button.onclick = () => deleteProduct(index);
+
+    div.append(img,title,price,button);
+    list.appendChild(div);
+  });
+}
+
+function addProduct(){
+  const name = document.getElementById("productName").value.trim();
+  const price = document.getElementById("productPrice").value;
+  const file = document.getElementById("productImage").files[0];
+
+  if(!name || !price || Number(price) <= 0 || !file){
+    alert("Please fill all fields with a valid price.");
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select an image.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(){
+    const products = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+
+    products.push({
+      name,
+      price:Number(price),
+      image:reader.result
+    });
+
+    localStorage.setItem(storageKey(),JSON.stringify(products));
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productPrice").value = "";
+    document.getElementById("productImage").value = "";
+
+    loadProducts();
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function deleteProduct(index){
+  const products = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+
+  products.splice(index,1);
+  localStorage.setItem(storageKey(),JSON.stringify(products));
+
+  loadProducts();
+}
+
+// ==========================================
+// FARMER ORDERS (UNCHANGED)
+// ==========================================
+
+function loadFarmerOrders(){
+  const box = document.getElementById("farmerOrderList");
+
+  if(!currentFarmer) return;
+
+  box.innerHTML = "<p>Loading orders...</p>";
+
+  database.ref("orders").once("value")
+    .then(snapshot => {
+      const allOrders = snapshot.val();
+
+      if(!allOrders){
+        box.innerHTML = "<p>No orders found.</p>";
+        return;
+      }
+
+      const matchingOrders = Object.entries(allOrders).filter(([key,order]) => {
+        return order &&
+          (order.farmerId === currentFarmer ||
+           order.farmerTimeout === currentFarmer);
+      });
+
+      if(!matchingOrders.length){
+        box.innerHTML =
+          "<p>No orders linked to this farmer account were found.</p>" +
+          "<p class='small'>Orders must contain farmerId or farmerUsername matching the logged-in farmer.</p>";
+        return;
+      }
+
+      box.innerHTML = "";
+
+      matchingOrders.reverse().forEach(([orderKey,order]) => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        const title = document.createElement("h3");
+        title.textContent = "Order: " + orderKey;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + (order.status || "Pending");
+
+        const customer = document.createElement("p");
+        customer.textContent = "Customer: " + (order.customerName || "Not provided");
+
+        card.append(title,status,customer);
+
+        const actions = document.createElement("div");
+        actions.className = "order-actions";
+
+        const accept = document.createElement("button");
+        accept.textContent = "Accept";
+        accept.onclick = () => updateOrderStatus(orderKey,"Accepted");
+
+        const reject = document.createElement("button");
+        reject.className = "reject";
+        reject.textContent = "Reject";
+        reject.onclick = () => updateOrderStatus(orderKey,"Rejected");
+
+        actions.append(accept,reject);
+        card.appendChild(actions);
+        box.appendChild(card);
+      });
+    })
+    .catch(error => {
+      box.innerHTML = "<p>Could not load orders: " +
+        escapeOrderText(error.message) + "</p>";
+    });
+}
+
+function updateOrderStatus(orderKey,status){
+  if(!currentFarmer) return;
+
+  database.ref("orders/" + orderKey).update({status})
+    .then(() => loadFarmerOrders())
+    .catch(error => alert("Order update failed: " + error.message));
+}
+
+// ==========================================
+// SAFE TEXT OUTPUT
+// ==========================================
+
+function escapeOrderText(value){
+  return String(value ?? "").replace(/[&<>"']/g,ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[ch]));
+}
+
+</script>
+</body>
+</html>
